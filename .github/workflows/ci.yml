@@ -31,8 +31,9 @@ jobs:
         run: python -m pytest -v
 
       - name: Set image name
+        id: image
         # GHCR requires a lowercase image name
-        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/iris-streamlit" >> "$GITHUB_ENV"
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/iris-streamlit" >> "$GITHUB_OUTPUT"
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -67,7 +68,7 @@ jobs:
           push: true
           provenance: false
           tags: |
-            ${{ env.IMAGE }}:latest
-            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ steps.image.outputs.name }}:latest
+            ${{ steps.image.outputs.name }}:${{ github.sha }}
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
           cache-from: type=gha
