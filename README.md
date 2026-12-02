@@ -4,9 +4,9 @@
 
 A course project that packages the Iris classifier (Delivery 1) and the Streamlit interface (Delivery 2) in a Docker image (Delivery 3), then tests it with GitHub Actions on every push and publishes it to `ghcr.io/utkutvskin/iris-streamlit` (Delivery 4). The assignment descriptions are in `Containerize_the_Iris_App_with_Docker.pdf` and `Automate_Tests_and_Docker_Builds_with_GitHub_Actions.pdf`.
 
-## Running on another device
+## Running
 
-The only requirement is Docker (Docker Desktop on Mac/Windows). You do not need to install Python.
+The only requirement is Docker. You do not need to install Python.
 
 ```
 git clone https://github.com/utkutvskin/iris-docker.git
