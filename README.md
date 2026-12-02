@@ -1,6 +1,8 @@
-# Iris App with Docker (Delivery 3)
+# Iris App with Docker and GitHub Actions (Delivery 3-4)
 
-Iris sınıflandırıcısını (Delivery 1) ve Streamlit arayüzünü (Delivery 2) bir Docker image'ında paketleyen ödev projesi. Ödev açıklaması: `Containerize_the_Iris_App_with_Docker.pdf`.
+[![Iris CI](https://github.com/utkutvskin/iris-docker/actions/workflows/ci.yml/badge.svg)](https://github.com/utkutvskin/iris-docker/actions/workflows/ci.yml)
+
+Iris sınıflandırıcısını (Delivery 1) ve Streamlit arayüzünü (Delivery 2) bir Docker image'ında paketleyen (Delivery 3) ve her push'ta GitHub Actions ile test edip `ghcr.io/utkutvskin/iris-streamlit` adresine yayınlayan (Delivery 4) ödev projesi. Ödev açıklamaları: `Containerize_the_Iris_App_with_Docker.pdf`, `Automate_Tests_and_Docker_Builds_with_GitHub_Actions.pdf`.
 
 ## Başka bir cihazda çalıştırma
 
@@ -15,6 +17,14 @@ docker run -p 8501:8501 iris-streamlit
 
 Sonra http://localhost:8501 adresini aç, dört ölçümü gir ve **Predict Species**'e bas.
 
+## Testi yerelde çalıştırma
+
+```
+python3.11 -m venv .venv
+.venv/bin/pip install -r requirements.txt pytest==9.2.0
+.venv/bin/python -m pytest -v
+```
+
 ## Dosyalar
 
 | Dosya | Görevi |
@@ -26,3 +36,5 @@ Sonra http://localhost:8501 adresini aç, dört ölçümü gir ve **Predict Spec
 | `app/predict.py` | Modeli `/app/model.joblib`'den yükleyip tahmin yapar |
 | `model.joblib` | Eğitilmiş LogisticRegression modeli |
 | `train_model.py` | Delivery 1 eğitim kodu (image'a girmez) |
+| `tests/test_app.py`, `pytest.ini` | `predict()` için pytest testi |
+| `.github/workflows/ci.yml` | Her push'ta test, build ve GHCR'a yayın |

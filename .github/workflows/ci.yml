@@ -1,0 +1,48 @@
+name: Iris CI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.11 (pip cache)
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest==9.2.0
+
+      - name: Run tests
+        run: python -m pytest -v
+
+      - name: Build the Docker image
+        run: |
+          # GHCR requires a lowercase image name
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/iris-streamlit"
+          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+          docker build \
+            --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+            -t "$IMAGE:latest" \
+            -t "$IMAGE:${{ github.sha }}" \
+            -f Dockerfile .
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push the image to GHCR
+        run: docker push --all-tags "$IMAGE"
