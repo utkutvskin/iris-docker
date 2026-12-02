@@ -2,11 +2,11 @@
 
 [![Iris CI](https://github.com/utkutvskin/iris-docker/actions/workflows/ci.yml/badge.svg)](https://github.com/utkutvskin/iris-docker/actions/workflows/ci.yml)
 
-Iris sınıflandırıcısını (Delivery 1) ve Streamlit arayüzünü (Delivery 2) bir Docker image'ında paketleyen (Delivery 3) ve her push'ta GitHub Actions ile test edip `ghcr.io/utkutvskin/iris-streamlit` adresine yayınlayan (Delivery 4) ödev projesi. Ödev açıklamaları: `Containerize_the_Iris_App_with_Docker.pdf`, `Automate_Tests_and_Docker_Builds_with_GitHub_Actions.pdf`.
+A course project that packages the Iris classifier (Delivery 1) and the Streamlit interface (Delivery 2) in a Docker image (Delivery 3), then tests it with GitHub Actions on every push and publishes it to `ghcr.io/utkutvskin/iris-streamlit` (Delivery 4). The assignment descriptions are in `Containerize_the_Iris_App_with_Docker.pdf` and `Automate_Tests_and_Docker_Builds_with_GitHub_Actions.pdf`.
 
-## Başka bir cihazda çalıştırma
+## Running on another device
 
-Gereken tek şey Docker (Mac/Windows'ta Docker Desktop). Python kurmaya gerek yok.
+The only requirement is Docker (Docker Desktop on Mac/Windows). You do not need to install Python.
 
 ```
 git clone https://github.com/utkutvskin/iris-docker.git
@@ -15,9 +15,9 @@ docker build -t iris-streamlit .
 docker run -p 8501:8501 iris-streamlit
 ```
 
-Sonra http://localhost:8501 adresini aç, dört ölçümü gir ve **Predict Species**'e bas.
+Then open http://localhost:8501, enter the four measurements and press **Predict Species**.
 
-## Testi yerelde çalıştırma
+## Running the test locally
 
 ```
 python3.11 -m venv .venv
@@ -25,16 +25,16 @@ python3.11 -m venv .venv
 .venv/bin/python -m pytest -v
 ```
 
-## Dosyalar
+## Files
 
-| Dosya | Görevi |
+| File | Purpose |
 | --- | --- |
-| `Dockerfile` | Image'ın tarifi |
-| `requirements.txt` | Sabitlenmiş paket sürümleri (model scikit-learn 1.9.1 ile kaydedildi) |
-| `.dockerignore` | Build'e girmeyecek dosyalar |
-| `app/app.py` | Streamlit arayüzü |
-| `app/predict.py` | Modeli `/app/model.joblib`'den yükleyip tahmin yapar |
-| `model.joblib` | Eğitilmiş LogisticRegression modeli |
-| `train_model.py` | Delivery 1 eğitim kodu (image'a girmez) |
-| `tests/test_app.py`, `pytest.ini` | `predict()` için pytest testi |
-| `.github/workflows/ci.yml` | Her push'ta test, build ve GHCR'a yayın |
+| `Dockerfile` | The recipe for the image |
+| `requirements.txt` | Pinned package versions (the model was saved with scikit-learn 1.9.1) |
+| `.dockerignore` | Files kept out of the build |
+| `app/app.py` | Streamlit interface |
+| `app/predict.py` | Loads the model from `/app/model.joblib` and makes predictions |
+| `model.joblib` | The trained LogisticRegression model |
+| `train_model.py` | Delivery 1 training code (not included in the image) |
+| `tests/test_app.py`, `pytest.ini` | pytest test for `predict()` |
+| `.github/workflows/ci.yml` | Test, build and publish to GHCR on every push |
