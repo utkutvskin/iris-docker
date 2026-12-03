@@ -7,7 +7,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 from predict import predict
 
-st.title("🌸 Iris Species Predictor")
+st.title("🌸 Iris Species Predictor 2")
 st.write(
     "Enter the flower measurements in centimeters to predict the Iris species."
 )
